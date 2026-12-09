@@ -3,7 +3,7 @@ import React from 'react';
 import './Veg.css';
 import { useDispatch } from 'react-redux';
 import { addToCart } from './CartSlice';
-
+import { toast } from "react-toastify";
 function Veg() {
 
   const vegetables = [
@@ -175,9 +175,14 @@ function Veg() {
                 / {veg.quantity}
               </span>
 
-               <button onClick={() => dispatch(addToCart(veg))}>
-                  AddToCart
-                </button>
+               <button
+  onClick={() => {
+    dispatch(addToCart({ ...veg, category: "veg" }));
+    toast.success(`${veg.name} added to cart!`);
+  }}
+>
+  AddToCart
+</button>
             </div>
 
            
