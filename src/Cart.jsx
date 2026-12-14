@@ -1,8 +1,8 @@
 
 import React from "react";
 import { useSelector, useDispatch } from "react-redux";
-import { removeFromCart } from "./CartSlice";
-import { toast } from "react-toastify";
+import { clearCart, decrementQuantity, incrementQuantity, removeFromCart } from "./CartSlice";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Cart.css";
 
@@ -23,19 +23,37 @@ function Cart() {
   return (
     <div className="cart-container">
       <h1>🛒 My Cart Details</h1>
+<ToastContainer position="top-right" autoClose={5000} />
 
       {cartItems.length === 0 ? (
         <h2>Your Cart is Empty!</h2>
       ) : (
-        <>
-          {cartItems.map((item) => (
+          <>
+            <button onClick={() => {
+  dispatch(clearCart());
+}}>
+  Clear Cart
+</button>
+            {cartItems.map((item) => (
+    
             <div className="cart-item" key={item.cartId}>
               <h3>Product Name: {item.name}</h3>
               <h3>Price: ₹{item.price}</h3>
+             
+                <button onClick={() => {
+                  dispatch(decrementQuantity(item));
+                }}>
+                  -
+                </button>
               <h3>Quantity: {item.quantity}</h3>
+               <button onClick={() => {
+                dispatch(incrementQuantity(item));
+      }}>
+  +
+              </button>
               <h3>Total Price: ₹{item.price}</h3>
 
-              <button onClick={() => handleRemove(item)}>
+ <button onClick={() => {dispatch(removeFromCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
                 Remove
               </button>
             </div>
