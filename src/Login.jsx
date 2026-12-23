@@ -1,52 +1,71 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import "./Login.css";
 
-function Login() {
-  let { register, handleSubmit, reset } = useForm();
+function Login({ setUser }) {
+  const { register, handleSubmit, reset } = useForm();
+  const navigate = useNavigate();
 
-  let navigate = useNavigate();
+  const loginLogic = (userdata) => {
+    let users = JSON.parse(localStorage.getItem("users")) || [];
 
-  let loginLogics = (loginData) => {
-    const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
-
-    // Check the login data present in registered users or not
-    const validUser = registeredUsers.find(
+    let validUser = users.find(
       (user) =>
-        user.email === loginData.email && user.password === loginData.password,
+        user.email === userdata.email &&
+        user.password === userdata.password
     );
 
     if (validUser) {
-      localStorage.setItem("loggedInUser", JSON.stringify(validUser));
-      navigate("/veg");
+localStorage.setItem(
+  "loggedInUser",
+  JSON.stringify(validUser)
+);
+      setUser(validUser);
 
-      // Refresh page
-      window.location.reload();
+      toast.success("Login successful!");
+
+      reset();
+
+      navigate("/home", { state: { loggedIn: true } });
     } else {
-      alert("login Faillllll Please wake up check code");
+      toast.error("Invalid email or password!");
     }
   };
+
   return (
-    <>
-      <form onSubmit={handleSubmit(loginLogics)}>
+    <div className="login-container">
+      <form
+        className="login-form"
+        onSubmit={handleSubmit(loginLogic)}
+      >
+        <h2>Welcome Back!</h2>
+        <p>Login to your Foodie account</p>
+
         <input
           type="email"
-          placeholder="Email"
+          placeholder="Enter Email Address"
           {...register("email", { required: true })}
         />
 
         <input
           type="password"
-          placeholder="Password"
+          placeholder="Enter Password"
           {...register("password", { required: true })}
         />
 
         <button type="submit">Login</button>
+
+        <div className="signup-link">
+          Don't have an account?{" "}
+          <span onClick={() => navigate("/register")}>
+            Create New Account
+          </span>
+        </div>
       </form>
-    </>
+    </div>
   );
 }
 
 export default Login;
-
-
