@@ -1,33 +1,47 @@
-/* ==============================
+/* =================================
    GLOBAL STYLES
-================================ */
+================================= */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #f7f9f7;
   color: #333;
+  overflow-x: hidden;
 }
 
+/* =================================
+   APP CONTAINER
+================================= */
 .app-container {
-  min-height: 100vh;
   width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-/* ==============================
-   NAVBAR
-================================ */
-.navbar {
+/* =================================
+   FOODIE NAVBAR
+================================= */
+.food-navbar {
   width: 100%;
   min-height: 75px;
-  padding: 0 7%;
+  padding: 10px 4%;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   background: #ffffff;
   box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
   position: sticky;
@@ -35,128 +49,220 @@ body {
   z-index: 1000;
 }
 
-/* LOGO */
-.logo {
+/* =================================
+   LOGO
+================================= */
+.food-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 9px;
   color: #16833c;
-  font-size: 27px;
-  font-weight: 800;
   text-decoration: none;
-  letter-spacing: -0.5px;
   white-space: nowrap;
+  flex-shrink: 0;
   transition: 0.3s ease;
 }
 
-.logo:hover {
+.food-logo:hover {
   color: #0d632c;
   transform: scale(1.03);
 }
 
-.logo-icon {
-  font-size: 30px;
+.food-logo>span {
+  font-size: 32px;
 }
 
-/* ==============================
+.food-logo h2 {
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.food-logo h2 span {
+  color: #ff8c00;
+}
+
+.food-logo small {
+  display: block;
+  font-size: 11px;
+  color: #777;
+  margin-top: 2px;
+}
+
+/* =================================
    NAVIGATION LINKS
-================================ */
-.nav-links {
+================================= */
+.food-nav-links {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  list-style: none;
+  gap: 4px;
+  flex-wrap: nowrap;
 }
 
-.nav-link {
+.food-nav-links li {
+  list-style: none;
+}
+
+.food-nav-links a {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 7px;
-  padding: 11px 15px;
-  color: #444444;
-  font-size: 16px;
+  padding: 9px 10px;
+  color: #444;
+  font-size: 14px;
   font-weight: 600;
   text-decoration: none;
-  border-radius: 8px;
   white-space: nowrap;
+  border-radius: 8px;
   transition: all 0.3s ease;
 }
 
-.nav-link:hover {
+.food-nav-links a:hover {
   color: #16833c;
   background: #edf8ef;
   transform: translateY(-2px);
 }
 
-/* ==============================
-   CART COUNT
-================================ */
-.cart-count {
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
-  display: inline-flex;
+/* =================================
+   LOGIN LINK
+================================= */
+.food-navbar>.nav-link {
+  display: flex;
   align-items: center;
   justify-content: center;
-  background: #ff8c00;
+  padding: 9px 16px;
+  background: #16833c;
   color: #ffffff;
-  border-radius: 50px;
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 7px;
+  white-space: nowrap;
+  transition: 0.3s ease;
+  flex-shrink: 0;
 }
 
-/* ==============================
+.food-navbar>.nav-link:hover {
+  background: #0d632c;
+  transform: translateY(-2px);
+}
+
+/* =================================
+   LOGGED IN USER
+================================= */
+.food-navbar>span {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+/* LOGOUT BUTTON */
+.food-navbar>button {
+  padding: 9px 15px;
+  background: #e74c3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s ease;
+}
+
+.food-navbar>button:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+}
+
+/* =================================
    PAGE CONTENT
-================================ */
+================================= */
 .page-content {
   width: 100%;
+  flex: 1;
   min-height: calc(100vh - 75px);
+  padding: 0;
+  margin: 0;
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-================================ */
-@media (max-width: 900px) {
-  .navbar {
-    padding: 15px 4%;
+/* =================================
+   RESPONSIVE - TABLETS
+================================= */
+@media (max-width: 1050px) {
+  .food-navbar {
+    padding: 12px 2%;
+    gap: 8px;
+  }
+
+  .food-logo h2 {
+    font-size: 22px;
+  }
+
+  .food-nav-links {
+    gap: 2px;
+  }
+
+  .food-nav-links a {
+    padding: 8px 7px;
+    font-size: 13px;
+  }
+}
+
+/* =================================
+   RESPONSIVE - MOBILE
+================================= */
+@media (max-width: 750px) {
+  .food-navbar {
     flex-direction: column;
-    gap: 15px;
+    padding: 15px 10px;
+    gap: 12px;
   }
 
-  .nav-links {
+  .food-nav-links {
+    width: 100%;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 5px;
+  }
+
+  .food-nav-links a {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+
+  .food-navbar>span {
+    font-size: 12px;
   }
 }
 
-@media (max-width: 500px) {
-  .navbar {
-    padding: 12px 10px;
+/* =================================
+   SMALL MOBILE
+================================= */
+@media (max-width: 400px) {
+  .food-logo h2 {
+    font-size: 21px;
   }
 
-  .logo {
-    font-size: 24px;
+  .food-logo>span {
+    font-size: 27px;
   }
 
-  .logo-icon {
-    font-size: 26px;
+  .food-nav-links {
+    gap: 2px;
   }
 
-  .nav-links {
-    width: 100%;
-    gap: 4px;
-  }
-
-  .nav-link {
-    padding: 9px 8px;
+  .food-nav-links a {
+    padding: 7px 6px;
     font-size: 12px;
-    gap: 4px;
   }
 
-  .cart-count {
-    min-width: 18px;
-    height: 18px;
-    font-size: 10px;
+  .food-navbar>.nav-link,
+  .food-navbar>button {
+    padding: 8px 12px;
+    font-size: 12px;
   }
 }

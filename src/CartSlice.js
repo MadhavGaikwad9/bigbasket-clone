@@ -31,9 +31,13 @@ const cartSlice = createSlice({
   }
 },
   decrementQuantity: (state, action) => {
-  let item = state.find((item) => item.name === action.payload.name);
-  if (item && item.quantity > 1) {
-    item.quantity -= 1;
+  let itemindex = state.findIndex((item) => item.name === action.payload.name);
+  if (itemindex != -1) {
+    if (state[itemindex].quantity > 1) {
+      state[itemindex].quantity -=1
+    } else {
+      state.splice(itemindex, 1)
+    }
   }
     },
   

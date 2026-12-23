@@ -5,6 +5,7 @@ import { clearCart, decrementQuantity, incrementQuantity, removeFromCart } from 
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Cart.css";
+import QRCode from "react-qr-code";
 
 function Cart() {
   const cartItems = useSelector((state) => state.cart);
@@ -15,10 +16,7 @@ function Cart() {
     toast.error(`${item.name} removed from cart!`);
   };
 
-  const totalPrice = cartItems.reduce(
-    (total, item) => total + item.price,
-    0
-  );
+let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
 
   return (
     <div className="cart-container">
@@ -51,7 +49,7 @@ function Cart() {
       }}>
   +
               </button>
-              <h3>Total Price: ₹{item.price}</h3>
+              <h3>Total Price: ₹{item.price *item.quantity}</h3>
 
  <button onClick={() => {dispatch(removeFromCart(item));toast.error(`Product ${item.name} removed from cart successfully!`);}}>  
                 Remove
@@ -59,10 +57,13 @@ function Cart() {
             </div>
           ))}
 
-          <h2>Grand Total: ₹{totalPrice}</h2>
+          <h2>Grand Total: ₹{totalAmount}</h2>
         </>
       )}
+      <QRCode value={`upi://pay?pa=8074738847-2@ybl&pn=MadhavStore&am=${totalAmount.toFixed(2)}&cu=INR`} />
+      <p> UPI ID: merchant@upi</p>
     </div>
+    
   );
 }
 

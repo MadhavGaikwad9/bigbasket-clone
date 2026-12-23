@@ -18,10 +18,19 @@ import AboutUs from "./AboutUs";
 import { ToastContainer } from "react-toastify";
 
 import "./App.css";
+import Register from "./Registration";
+import Login from "./Login";
 
 function App() {
   const cartItems = useSelector((state) => state.cart);
+   let user = JSON.parse(localStorage.getItem("loggedInUser"));
+let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
 
+    // Refresh page
+    window.location.reload();
+  }
   return (
     <BrowserRouter>
       <ToastContainer position="top-right" autoClose={2000} />
@@ -40,10 +49,6 @@ function App() {
 
           <ul className="food-nav-links">
             <li><Link to="/home">Home</Link></li>
-            <li><Link to="/home#categories">Categories</Link></li>
-            <li><Link to="/home#popular">Popular Foods</Link></li>
-            <li><Link to="/home#offers">Offers</Link></li>
-            <li><Link to="/home#contact">Contact</Link></li>
             <li><Link to="/veg">🥦 Veg</Link></li>
             <li><Link to="/nonveg">🍗 Non-Veg</Link></li>
             <li>
@@ -51,13 +56,19 @@ function App() {
                 🛒 Cart ({cartItems.length})
               </Link>
             </li>
+            {/* <li><Link to="/register">Register</Link></li> */}
             <li><Link to="/aboutus">About Us</Link></li>
           </ul>
-
-          <Link to="/home#popular" className="nav-order-btn">
-            Order Now →
-          </Link>
-
+            {user ? (
+              <>
+                <span>Welcome {user.email.substring(0,user.email.indexOf("@"))}</span>
+		           <button onClick={logoutLogics}>Logout</button>
+               </>
+            ): (
+            <Link to="/login" className="nav-link">
+              <span>Login</span>
+            </Link>
+            )}
         </nav>
 
         {/* Pages */}
@@ -68,6 +79,8 @@ function App() {
             <Route path="/veg" element={<Veg />} />
             <Route path="/nonveg" element={<NonVeg />} />
             <Route path="/cart" element={<Cart />} />
+            {/* <Route path="/register" element={<Register />} /> */}
+            <Route path="/login" element={<Login />} />
             <Route path="/aboutus" element={<AboutUs />} />
             
           </Routes>

@@ -1,0 +1,243 @@
+/* Main Container */
+.about-container {
+    width: 100%;
+    min-height: 100vh;
+    background: #ffffff;
+    color: #333;
+}
+
+/* Hero Section */
+.about-hero {
+    width: 100%;
+    min-height: 430px;
+    padding: 60px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: #f0f9f1;
+}
+
+.about-hero-content {
+    flex: 1;
+}
+
+.about-tag {
+    display: inline-block;
+    color: #16833c;
+    font-weight: 700;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.about-hero-content h1 {
+    font-size: 46px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.about-hero-content h1 span {
+    color: #16833c;
+}
+
+.about-hero-content p {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #666;
+    max-width: 550px;
+    margin-bottom: 28px;
+}
+
+.about-btn {
+    display: inline-block;
+    padding: 13px 28px;
+    background: #16833c;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+.about-btn:hover {
+    background: #0d632c;
+    transform: translateY(-3px);
+}
+
+.about-hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.about-hero-image img {
+    width: 100%;
+    max-width: 480px;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* Introduction */
+.about-intro {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.about-intro h2,
+.about-why h2 {
+    font-size: 32px;
+    color: #16833c;
+    margin-bottom: 20px;
+}
+
+.about-intro p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 16px;
+    line-height: 1.9;
+    color: #666;
+}
+
+/* Mission Vision Values */
+.about-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 20px 8% 65px;
+}
+
+.about-card {
+    padding: 30px 25px;
+    text-align: center;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    border: 1px solid #edf0ed;
+    transition: 0.3s;
+}
+
+.about-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.about-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.about-card h3 {
+    color: #16833c;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.about-card p {
+    color: #666;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* Why Choose Us */
+.about-why {
+    padding: 60px 8%;
+    background: #f7f9f7;
+    text-align: center;
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    margin-top: 35px;
+}
+
+.about-features>div {
+    padding: 25px 15px;
+    background: white;
+    border-radius: 12px;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.about-features h3 {
+    font-size: 17px;
+    color: #16833c;
+    margin: 15px 0 10px;
+}
+
+.about-features p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+}
+
+/* Footer */
+.about-footer {
+    padding: 35px 15px;
+    text-align: center;
+    background: #16833c;
+    color: white;
+}
+
+.about-footer h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.about-footer p {
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+    .about-hero {
+        padding: 45px 5%;
+    }
+
+    .about-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .about-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px 6%;
+    }
+
+    .about-hero-content h1 {
+        font-size: 32px;
+    }
+
+    .about-hero-content p {
+        font-size: 15px;
+    }
+
+    .about-hero-image img {
+        height: 230px;
+    }
+
+    .about-intro {
+        padding: 45px 7%;
+    }
+
+    .about-cards,
+    .about-features {
+        grid-template-columns: 1fr;
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
